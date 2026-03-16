@@ -69,6 +69,8 @@ mcp = FastMCP(
         "可將 PlantUML / Mermaid / GraphViz 等文字描述轉換為 SVG / PNG 圖表。"
         "適用於企業內部封閉環境，所有請求僅對內部 Kroki 服務發出。"
     ),
+    host=MCP_HOST,
+    port=MCP_PORT,
     stateless_http=True,
     json_response=True,
 )
@@ -633,7 +635,7 @@ def main():
     print(f"📡 MCP 端點: http://{MCP_HOST}:{MCP_PORT}/mcp")
     print(f"🔗 Kroki 服務: {KROKI_BASE_URL}")
     print(f"📁 輸出目錄: {os.path.abspath(DEFAULT_OUTPUT_DIR)}")
-    mcp.run(transport="streamable-http", host=MCP_HOST, port=MCP_PORT)
+    mcp.run(transport="streamable-http")
 
 
 if __name__ == "__main__":
