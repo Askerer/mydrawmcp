@@ -1,0 +1,39 @@
+# Kroki 自建服務 (適用於企業內部封閉環境)
+# 啟動方式: docker-compose up -d
+
+services:
+  kroki:
+    image: yuzutech/kroki:latest
+    container_name: kroki
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - KROKI_MERMAID_HOST=mermaid
+      - KROKI_BPMN_HOST=bpmn
+      - KROKI_EXCALIDRAW_HOST=excalidraw
+    depends_on:
+      - mermaid
+      - bpmn
+      - excalidraw
+
+  mermaid:
+    image: yuzutech/kroki-mermaid:latest
+    container_name: kroki-mermaid
+    restart: unless-stopped
+    expose:
+      - "8002"
+
+  bpmn:
+    image: yuzutech/kroki-bpmn:latest
+    container_name: kroki-bpmn
+    restart: unless-stopped
+    expose:
+      - "8003"
+
+  excalidraw:
+    image: yuzutech/kroki-excalidraw:latest
+    container_name: kroki-excalidraw
+    restart: unless-stopped
+    expose:
+      - "8004"
